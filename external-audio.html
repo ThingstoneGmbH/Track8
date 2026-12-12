@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a0cd6f6f.js";
+            window.path_to_searchindex_js = "searchindex-d4e59ac9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-c1567bff.js"></script>
@@ -223,9 +223,18 @@
 </ul>
 <h3 id="main-out"><a class="header" href="#main-out">MAIN OUT</a></h3>
 <ul>
-<li>Choose the main output channel pair</li>
-<li>Channels can be set to <code>-</code> to disable them, e.g. when using Track8 purely as a USB soundcard front-end (since v1.2.0)</li>
-<li><code>ALT METRON</code> (<code>Encoder 8</code>, new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>): route the metronome to separate output channel(s). When set, the metronome is <strong>removed from the main mix</strong> and only sent there — perfect for a drummer’s cue mix. One channel = mono, both = stereo</li>
+<li>
+<p>Choose the main output channel pair</p>
+</li>
+<li>
+<p>Channels can be set to <code>-</code> to disable them, e.g. when using Track8 purely as a USB soundcard front-end (since v1.2.0)</p>
+</li>
+<li>
+<p><code>ALT METRON</code> (<code>Encoder 8</code>, new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>): route the metronome to separate output channel(s). When set, the metronome is <strong>removed from the main mix</strong> and only sent there — perfect for a drummer’s cue mix. One channel = mono, both = stereo</p>
+</li>
+<li>
+<p><code>CV</code> (<code>Track Button 8</code>): turn outputs of the interface into control-voltage outputs for a modular system, see <a href="#-cv-outputs">CV Outputs</a> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</p>
+</li>
 </ul>
 <h3 id="plugin-slots-companion-app"><a class="header" href="#plugin-slots-companion-app">Plugin slots (companion app)</a></h3>
 <ul>
@@ -295,6 +304,116 @@
 </ul>
 <p>Each slot has a level meter, and <code>Track Button 6</code> switches the whole insert on / off to compare with and without the gear. <code>INS RETURN</code> and <code>INS MIX</code> can be automated, and all three work in <code>SINGLE</code> mode too.</p>
 <p>Up to v1.2.3 the return level and mix were two encoder modes of the Audio Overview (<code>RETURN LEVEL</code>, -60 to 0 dB, and <code>RETURN MIX</code>). Projects keep their values; a return level below -24 dB now plays at -24 dB. MIDI Learn mappings for the two old modes do nothing any more and have to be learned again on Track FX 2.</p>
+<hr>
+<h2 id="-cv-outputs"><a class="header" href="#-cv-outputs">⚡ CV Outputs</a></h2>
+<p>An interface with <strong>DC-coupled</strong> outputs can drive a modular system directly: pitch and gate for a voice, triggers for drum modules, modulation voltages from CC lanes, and a clock that follows the tape. A MIDI track then plays voltages instead of sending MIDI (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>).</p>
+<p>⚠️ <strong>A CV output carries a constant voltage.</strong> It can damage speakers, headphones and audio inputs. Patch CV outputs only into CV inputs. Track8 asks you to confirm this once per interface.</p>
+<p>What you need:</p>
+<ul>
+<li>An interface whose outputs are DC-coupled: Expert Sleepers ES-8 / ES-9, most MOTU interfaces, some RME. Track8 cannot detect this; check the interface’s manual. An AC-coupled output still passes clock and trigger pulses, but a held gate or a pitch voltage sinks back to 0 V</li>
+<li>Nothing between the USB stream and the socket: switch off the interface’s own mixer, trims and DSP for the outputs you use</li>
+<li>Track8’s built-in outputs cannot do it, so there is no <code>CV</code> button with the internal soundcard. The companion app has no CV outputs either; a track set to a CV channel is silent there</li>
+</ul>
+<h3 id="cv-channels"><a class="header" href="#cv-channels">CV channels</a></h3>
+<img alt="CV OUT list" src="images/screens/AudioSettingsCv.png" width="900">
+<p><code>UTILITY</code> → <code>AUDIO</code> → <code>MAIN OUT</code> → <code>CV</code> opens the <code>CV OUT</code> list. It belongs to the interface: a second interface has its own list.</p>
+<ul>
+<li>The <code>TRANSPORT</code> row is always there: clock, run and reset outputs, no track needed</li>
+<li><code>ADD</code> (<code>Track Button 7</code>) makes a <strong>CV channel</strong>, up to eight (<code>CV 1</code> … <code>CV 8</code>). The button row then asks for its kind:
+<ul>
+<li><code>TONE</code> (<code>Track Button 6</code>): one monophonic voice with pitch, gate, velocity and three CC outputs. It starts with <code>PITCH</code> and <code>GATE</code> on the next two free outputs</li>
+<li><code>DRUM</code> (<code>Track Button 7</code>): eight triggers, each fired by one key. It starts with the General MIDI drum keys and no outputs</li>
+</ul>
+</li>
+<li><code>Encoder 8</code> selects a row, <code>EDIT</code> (<code>Track Button 8</code>, or push <code>Encoder 8</code>) opens its page, <code>DELETE</code> (<code>Track Button 6</code>) removes a CV channel after asking</li>
+<li><code>FULL SCALE</code> (<code>Encoder 1</code>): the voltage the interface puts out at full level, 1 to 12 V in 0.1 V steps (<picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> + turn: 0.01 V). It starts at 10 V for an ES-8 / ES-9 and at 5 V for every other interface, which is rarely exact: measure it once (see <a href="#measuring-full-scale">Measuring FULL SCALE</a>). Every voltage below is scaled with it</li>
+<li><code>EXIT</code> (<code>Track Button 1</code>) returns to <code>MAIN OUT</code></li>
+</ul>
+<h3 id="a-channels-page"><a class="header" href="#a-channels-page">A channel’s page</a></h3>
+<img alt="CV TONE page" src="images/screens/AudioSettingsCv-Tone.png" width="900">
+<p>Every output of the channel has its own encoder. <strong>Turn</strong> it to choose the hardware output (<code>-</code> = not used); <strong>push</strong> it to step to that output’s next value and turn to set it. A <code>^</code> marks the encoders that have more values. Changes apply at once. The name above an encoder lights up while its output is active, so you can check a patch from the page.</p>
+<p>An output that audio uses (<code>MAIN OUT</code>, <code>ALT METRON</code>, an insert send, a <code>SENDS</code> bus) is not offered here, and the audio pages pass over outputs that carry CV: audio and a voltage never share a socket.</p>
+<p><strong><code>TONE</code></strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Encoder</th><th>Output</th><th>Push steps through</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><code>PITCH</code>: 1 V per octave</td><td><code>0V NOTE</code> (the note that gives 0 V, default C2), <code>BEND</code> (pitch-bend range, 0 to 24 semitones), <code>GLIDE</code> (0 to 500 ms), <code>TUNE</code></td></tr>
+<tr><td>2</td><td><code>GATE</code>: 5 V while a note is held</td><td><code>RETRIG</code></td></tr>
+<tr><td>3</td><td><code>VEL</code>: the note’s velocity as 0 to 5 V</td><td></td></tr>
+<tr><td>4 to 6</td><td><code>CC A</code> / <code>B</code> / <code>C</code>: one controller lane each</td><td><code>CC</code> (the controller number), range (<code>0..5V</code>, <code>0..10V</code>, <code>+-5V</code>), <code>SLEW</code> (smoothing, 0 to 500 ms)</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The voice plays one note at a time. The last note played sounds; when it is released, the pitch falls back to a note that is still held</li>
+<li><code>RETRIG OFF</code> (default): notes that overlap are tied, the gate stays high and only the pitch moves, with <code>GLIDE</code> as a slide. Notes that do not overlap each open the gate. <code>RETRIG ON</code>: every new note re-opens the gate, also when it overlaps the one before, for hand-played takes</li>
+<li>Notes that follow each other without a gap, as in a quantized or step-recorded line, still get a short gate-off in between so the envelope fires</li>
+<li>The pitch voltage stays after the note ends and after Stop, so a release tail keeps its pitch. The gate drops on Stop and when the track is muted</li>
+<li>While <code>0V NOTE</code> is selected, play a key on a connected keyboard to set it. Times turn in 5 ms steps, with <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> in 1 ms steps; <code>0V NOTE</code> turns in semitones, with shift in octaves</li>
+<li>A CC output follows the track’s CC lane of that number: draw or record the lane in <a href="editing-midi.html">MIDI Edit</a> and it comes out as a voltage. The pitch-bend lane moves <code>PITCH</code> within the <code>BEND</code> range</li>
+</ul>
+<p><strong><code>DRUM</code></strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Encoder</th><th>Output</th><th>Push steps through</th></tr>
+</thead>
+<tbody>
+<tr><td>1 to 8</td><td><code>TRIG 1</code> … <code>8</code>: a 5 ms pulse of 5 V for every note of its key</td><td><code>KEY</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>While <code>KEY</code> is selected, hit the pad or key on a connected controller to set it. A key without a trigger does nothing; two triggers may share a key</li>
+<li>Velocity and note length are ignored</li>
+</ul>
+<p><strong><code>TRANSPORT</code></strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Encoder</th><th>Output</th><th>Push steps through</th></tr>
+</thead>
+<tbody>
+<tr><td>1, 2</td><td><code>CLOCK A</code> / <code>B</code>: 5 ms pulses of 5 V</td><td>the division: <code>24PPQN</code>, note values from 1/32 to 1/2 (straight and triplet), 1, 2 and 4 bars. Default 1/16</td></tr>
+<tr><td>3</td><td><code>RUN</code>: 5 V while the tape plays or records</td><td></td></tr>
+<tr><td>4</td><td><code>RESET</code>: a pulse when playback starts, on every loop wrap and on a jump while playing</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The clock is the tape’s grid: a pulse every time the playhead crosses a grid line. It follows tempo and signature markers and Varispeed, it stops with the tape, and it does not depend on <code>SYNC MODE</code></li>
+<li>Playback that starts on a grid line gives its first pulse right there, together with <code>RESET</code>, so a sequencer in the rack starts on step 1 and every loop pass is identical</li>
+<li>With a count-in, <code>RUN</code>, <code>RESET</code> and the clock start at the record point, not during the count-in</li>
+</ul>
+<h3 id="playing-a-track-into-a-cv-channel"><a class="header" href="#playing-a-track-into-a-cv-channel">Playing a track into a CV channel</a></h3>
+<p>On the <a href="midi-overview.html#channel">MIDI Overview</a>, turn <code>CHANNEL</code> past channel 16 (and past any MPE device) to <code>CV 1</code>, <code>CV 2</code>, …</p>
+<ul>
+<li>The track then plays only into that CV channel: tape playback, what you play live while MIDI monitoring is on, and the note preview in MIDI Edit. It sends no MIDI</li>
+<li>One track per CV channel; a CV channel another track uses is passed over</li>
+<li>If the interface is not connected, or the CV channel was deleted, the track keeps its setting, shown in brackets, <code>(CV 2)</code>, and stays silent. Plug the interface back in and it plays again</li>
+<li>The voltages leave together with the audio of the same moment. Against a synth driven over MIDI they are later by the interface’s output latency, so a voice recorded back from the rack is lined up with <code>REC OFFSET</code> like any other outboard gear</li>
+</ul>
+<h3 id="measuring-full-scale"><a class="header" href="#measuring-full-scale">Measuring FULL SCALE</a></h3>
+<p>Interfaces differ in how many volts they put out at full level, and their data sheets rarely say. A voltmeter (DC volts, tip against sleeve of the output) finds it in a minute:</p>
+<ol>
+<li>Set <code>FULL SCALE</code> to <code>5.00 V</code> and add a <code>TONE</code></li>
+<li>On its page press <code>LOW</code>: the gate opens. Measure the <code>GATE</code> output. At <code>5.00 V</code> the gate is sent at the interface’s full level, so <strong>the voltage you read is the value to enter</strong> as <code>FULL SCALE</code> (a MOTU UltraLite mk5 reads about 6 V)</li>
+<li>Enter it. The gate now reads 5 V, and <code>HIGH</code> reads 3 V on <code>PITCH</code></li>
+</ol>
+<p>If the interface has an output trim or a mixer for these outputs, the value belongs to that setting: change the trim and the voltages change with it. Keep CV outputs off any monitor volume control. An interface whose full level is below 5 V cannot reach 5 V gates; they come out at its maximum, which most modules still accept.</p>
+<h3 id="tuning-a-pitch-output"><a class="header" href="#tuning-a-pitch-output">Tuning a PITCH output</a></h3>
+<p><code>FULL SCALE</code> gets the voltages right to a few percent. For pitch that is not enough (1 % is 12 cents per octave), so tune each <code>TONE</code> once:</p>
+<ol>
+<li>On the <code>TONE</code> page press <code>LOW</code> (<code>Track Button 4</code>): <code>PITCH</code> holds C2 and the gate opens. Tune the oscillator to a C with its own tuning knob (Track8’s <a href="utility.html">tuner</a> can listen on an input)</li>
+<li>Press <code>HIGH</code> (<code>Track Button 5</code>): <code>PITCH</code> holds C5, three octaves up. Push <code>Encoder 1</code> until it reads <code>TUNE</code> and turn until the oscillator reads C again. <code>TUNE</code> is in cents per octave (1.0 per click, 0.1 with shift)</li>
+<li>Press <code>HIGH</code> again, or leave the page, to let go of the note</li>
+</ol>
+<p>While a note is held the page shows the voltage the output should carry (<code>HOLDING C5  +3.000 V</code>). If a voltmeter reads far off, <a href="#measuring-full-scale">measure <code>FULL SCALE</code></a> first and use <code>TUNE</code> for the rest.</p>
+<h3 id="recording-cv-as-audio"><a class="header" href="#recording-cv-as-audio">Recording CV as audio</a></h3>
+<p>Voltages from the rack can also be recorded and played back as they are: a voltage recorded from a DC-coupled <strong>input</strong> onto an audio track comes out again through an insert send on a DC-coupled output. That needs no CV channel; it is ordinary <a href="#-inserts-send-return-mix">insert</a> routing.</p>
 
                     </main>
 

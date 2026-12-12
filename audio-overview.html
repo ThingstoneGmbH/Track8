@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a0cd6f6f.js";
+            window.path_to_searchindex_js = "searchindex-d4e59ac9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-c1567bff.js"></script>
@@ -312,15 +312,26 @@ audio — show their progress as a percentage bar while the tape is rewritten</l
 <p>In <code>A+A</code> and <code>ATM</code> mode the overview draws automation lines for the currently selected encoder mode (Volume, Pan). While recording is running, turning a track’s encoder writes its moves into that track’s automation lane.</p>
 <ul>
 <li>In <code>ATM</code> mode <strong>every</strong> track records — turning any track’s encoder writes into its lane, no track selection or arming needed; in <code>A+A</code> mode automation is only written for the tracks being recorded (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
+<li>With record armed in <code>AUDIO</code> or <code>A+A</code> the waveform of the tracks being recorded turns red: this audio will be replaced. In <code>ATM</code> mode the waveform keeps its normal colour, here and in <a href="editing-audio.html">Audio Edit</a>, because no audio is recorded; the red border still shows that a pass is armed (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
+<li>With <code>A || M</code> recording, automation is only written when the audio side records. A MIDI recording never writes automation, also not when you turn encoders on the Track FX screens while it runs (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 <li>A recorded automation pass undoes as a <strong>single step</strong>, however many tracks and parameters were ridden (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
 <li>The <a href="mixer.html">Track Mixer</a> can arm an automation pass directly: pressing <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> there switches to <code>ATM</code> automatically (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
 </ul>
 <img alt="Audio Overview in A+A mode with volume automation curves" src="images/annotated/audio-overview-automation-detail.png" width="900">
+<p>While record is armed, a small <strong>tab on the red border</strong> at the bottom centre names the recording mode, on every screen. So wherever you are when the border is up, you can see whether audio, automation or both will be written. Touch the tab to cycle the mode, exactly like the input meter. Its outline is faded while armed and solid while the recording runs, like the border (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>).</p>
+<ul>
+<li>On the Audio Overview the tab takes the place of the streaming indicator while record is armed</li>
+<li>On the <a href="mixer.html">Track Mixer</a> the tab shows the mode but does not change it; touching it there tells you to change the mode here</li>
+<li>On the MIDI screens the tab only appears with <code>A &amp;&amp; M</code> recording switched on in the <a href="settings-and-projects.html">Project Settings</a>; with <code>A || M</code> no audio is recorded there</li>
+</ul>
+<img width="900" alt="Audio Edit with record armed in ATM mode: the mode tab on the bottom border, the waveform in its normal colour" src="images/screens/AudioEdit-RecordMode.png" />
+<p>The recording mode cannot be changed while a recording is running; stop first (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>).</p>
 <p>Recording behavior:</p>
 <ul>
 <li>Recording keeps running when switching views (except Settings / <a href="usb-browser.html">USB Browser</a>)</li>
 <li>Record inside a Loop region records <strong>one pass</strong>: when the playhead wraps from loop out back to loop in, Record switches off and the loop keeps playing, so a take is never overwritten by the next pass. This is the same with Overdub on or off, for audio and MIDI</li>
 <li>To keep recording on every pass, use Punch: set the Punch region over the Loop region (<picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> + <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_toggle-loop-dark.svg"><img alt="loop" src="icons/individual/track8_toggle-loop-light.svg" width="24"></picture>) and start playback. With Overdub on every pass is layered onto the one before; with Overdub off every pass is a new take (see <a href="#-multi-take-recording-new-in-v121-preview">Multi-Take Recording</a>)</li>
+<li>The <a href="audio-clipboard-modifier.html">Audio Clipboard Modifier</a> cannot be opened while a recording is running, because it takes over playback and would end the take; stop first (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 <li>A running recording is indicated by a <strong>red border</strong> around the screen edges; actions that would silently stop it show an error instead (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
 <li>Touch the <strong>overdub indicator</strong> to quickly toggle Overdub (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.1.4">v1.1.4</a>)</li>
 <li><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> + <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> while recording stops playback, undoes the take and moves the playhead back to where the recording started — instant retake (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
@@ -412,7 +423,7 @@ audio — show their progress as a percentage bar while the tape is rewritten</l
 <li>Streaming state</li>
 <li>SSD usage</li>
 <li><strong>Touch and hold the track area</strong> (about a second) to open the <strong>Quick Settings</strong> panel — MKR LEG, MOD HI, BIG TIME, SHIFT HOLD, SHIFT NAV, TIMED JUMP, SHIFT PLAY, PASTE JMP, SCROLL SND, TAPE SND, OVERDUB and the <a href="#free-bar">FREE BAR</a> locate, without leaving the overview; see <a href="user-interface.html#-touch">Touch</a> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.2">v1.2.2</a>)</li>
-<li><strong>Touch the time / beat readout</strong> (anywhere from <code>T 00:00</code> over the streaming indicator to <code>B 01:01</code>) to toggle <strong>BIG TIME</strong> — a big, translucent overlay on the left half of the screen, readable from across the room: the time / bar-beat readout plus the name of the <a href="#markers">marker</a> the playhead is in, the next one, and a progress bar with a <code>bars:beats</code> countdown to it — name your markers after chords or song sections and read the changes while playing. The setting is global and shows on both overviews (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.2">v1.2.2</a>) — the same setting as <strong>BIG TIME</strong> on the <a href="utility.html">Utility</a> screen</li>
+<li><strong>Touch the time / beat readout</strong> (anywhere from <code>T 00:00</code> over the streaming indicator to <code>B 01:01</code>; while record is armed the centre is the <a href="#-recording-modes-since-v112">recording mode</a> tab, so touch the time or the beat) to toggle <strong>BIG TIME</strong> — a big, translucent overlay on the left half of the screen, readable from across the room: the time / bar-beat readout plus the name of the <a href="#markers">marker</a> the playhead is in, the next one, and a progress bar with a <code>bars:beats</code> countdown to it — name your markers after chords or song sections and read the changes while playing. The setting is global and shows on both overviews (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.2">v1.2.2</a>) — the same setting as <strong>BIG TIME</strong> on the <a href="utility.html">Utility</a> screen</li>
 </ul>
 <hr>
 <h3 id="markers"><a class="header" href="#markers">Markers</a></h3>

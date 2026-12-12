@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a0cd6f6f.js";
+            window.path_to_searchindex_js = "searchindex-d4e59ac9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-c1567bff.js"></script>
@@ -229,6 +229,7 @@
 <h2 id="automation"><a class="header" href="#automation">Automation</a></h2>
 <ul>
 <li>Press <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> to arm an automation-recording pass right from the mixer: the recording mode switches to <code>ATM</code> (automation only — recording from this screen never touches audio) and Record is armed; press Play and ride away (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
+<li>While Record is armed, the tab on the red border at the bottom centre shows the <a href="audio-overview.html#-recording-modes-since-v112">recording mode</a>. On the mixer it is a display only: the mode is changed on the <a href="audio-overview.html">Audio Overview</a>, so that Record on the mixer stays an automation pass (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 <li>In <code>ATM</code> mode <strong>every</strong> track records: turning any strip’s encoder writes into its automation lane — no track selection or arming needed (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
 <li>While an automation-recording pass is running (<code>ATM</code>, or <code>A+A</code> started from the <a href="audio-overview.html">Audio Overview</a>), the value flashes in the recording color while writing</li>
 <li>A recorded automation pass undoes as a <strong>single step</strong>, no matter how many tracks and parameters you rode (in <code>A+A</code> mode the audio take and the automation pass are separate undo steps) (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>

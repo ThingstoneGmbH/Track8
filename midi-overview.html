@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a0cd6f6f.js";
+            window.path_to_searchindex_js = "searchindex-d4e59ac9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-c1567bff.js"></script>
@@ -211,11 +211,27 @@ kept but never reached.</p>
 <p>Or jump directly with <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> + Encoder Push: 1 = <code>CHANNEL</code>, 2 = <code>OFFSET</code>, 3 = <code>SCROLL</code>, 4 = <code>REC OFFSET</code>, 6 = <code>QUANTIZE</code>, 7 = <code>VARISPEED</code>.</p>
 <h3 id="channel"><a class="header" href="#channel">CHANNEL</a></h3>
 <ul>
-<li>Sets the MIDI output channel (1–16) per track</li>
-<li>Channels already used by another track are skipped</li>
-<li>Hold <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> while turning to choose a channel another track already uses: several tracks then play into the same device, for example the beat on one track and its fills on another, each editable on its own. A shared channel shows a <code>+</code> (<code>C10+</code>). A key that two of those tracks hold at the same time is released when the last one lets go (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
-<li>Playback stops while changing channels</li>
-<li>After channel 16 the encoder reaches every device flagged <code>MPE</code> on the <a href="midi-remote-control.html#-step-1-flag-your-controller-device">DEVICE screen</a> (<code>MPE Osmose</code>): the track then plays into that device alone, one MIDI channel per note, see <a href="#-mpe-devices-osmose">MPE devices</a> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
+<li>
+<p>Sets the MIDI output channel (1–16) per track</p>
+</li>
+<li>
+<p>Channels already used by another track are skipped</p>
+</li>
+<li>
+<p>Hold <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> while turning to choose a channel another track already uses: several tracks then play into the same device, for example the beat on one track and its fills on another, each editable on its own. A shared channel shows a <code>+</code> (<code>C10+</code>). A key that two of those tracks hold at the same time is released when the last one lets go (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</p>
+</li>
+<li>
+<p>Playback stops while changing channels, and a message says so (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</p>
+</li>
+<li>
+<p>While a recording is running the channel cannot be changed: the recording keeps going and a message tells you it is blocked. Stop first (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</p>
+</li>
+<li>
+<p>After channel 16 the encoder reaches every device flagged <code>MPE</code> on the <a href="midi-remote-control.html#-step-1-flag-your-controller-device">DEVICE screen</a> (<code>MPE Osmose</code>): the track then plays into that device alone, one MIDI channel per note, see <a href="#-mpe-devices-osmose">MPE devices</a> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</p>
+</li>
+<li>
+<p>After the MPE devices come the CV channels of the audio interface in use (<code>CV 1</code>, <code>CV 2</code>, …), if you set any up: the track then plays control voltages into a modular system instead of sending MIDI, see <a href="external-audio.html#-cv-outputs">External Audio → CV Outputs</a>. One track per CV channel. <code>(CV 2)</code> in brackets means the interface with that CV channel is not connected; the track is silent until it is back (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</p>
+</li>
 </ul>
 <h3 id="offset"><a class="header" href="#offset">OFFSET</a></h3>
 <ul>
