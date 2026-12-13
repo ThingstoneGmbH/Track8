@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d4e59ac9.js";
+            window.path_to_searchindex_js = "searchindex-6ddbadf2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-c1567bff.js"></script>
@@ -208,14 +208,15 @@
 <h3 id="inserts-renamed-from-sendreturns-in-v121"><a class="header" href="#inserts-renamed-from-sendreturns-in-v121">INSERTS (renamed from Send/Returns in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</a></h3>
 <ul>
 <li>Per-track <strong>insert send</strong> and <strong>insert return</strong> for external processing</li>
-<li>The insert send taps the track <strong>post volume/pan, pre track-FX</strong>, through the <code>INS SEND</code> fader</li>
-<li>The return is blended back in before the Track FX</li>
+<li>The insert send taps the track <strong>before volume, Pan and Mute</strong> and before the Track FX, through the <code>INS SEND</code> fader (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>); up to v1.2.3 it was taken after volume and Pan</li>
+<li>The return is blended back in before the Track FX; volume, Pan and Mute then act on the result</li>
+<li>A track with only an insert send mapped is an individual output taken before the fader — see <a href="effects-and-mastering.html#track-signal-path">Track signal path</a></li>
 </ul>
 <h3 id="sends-new-in-v121"><a class="header" href="#sends-new-in-v121">SENDS (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</a></h3>
 <ul>
 <li>Map each of the <strong>8 aux send buses</strong> to a hardware output pair</li>
 <li>One channel mapped = mono, both = stereo; channels can be set to <code>-</code></li>
-<li>Send levels are set per track on the <strong>Track Sends</strong> screen — see <a href="effects-and-mastering.html">Effects &amp; Mastering</a></li>
+<li>Send levels are set per track on the <strong>Track Sends</strong> screen, and so is whether a send is taken before (<code>PRE</code>) or after (<code>POST</code>) the track’s fader — see <a href="effects-and-mastering.html">Effects &amp; Mastering</a></li>
 </ul>
 <h3 id="external"><a class="header" href="#external">EXTERNAL</a></h3>
 <ul>

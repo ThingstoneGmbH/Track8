@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d4e59ac9.js";
+            window.path_to_searchindex_js = "searchindex-6ddbadf2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-c1567bff.js"></script>
@@ -4345,7 +4345,7 @@ FX and Mastering screens (new in <a href="https://github.com/ThingstoneGmbH/Trac
 <tr><th>Encoder</th><th>Turn</th><th>Push</th></tr>
 </thead>
 <tbody>
-<tr><td>Encoder 1</td><td>Select Filter Node (or touch a node)</td><td>Push toggle selected Node</td></tr>
+<tr><td>Encoder 1</td><td>Filter Type of the selected Node</td><td>Push toggle selected Node</td></tr>
 <tr><td>Encoder 2</td><td>Filter Node Parameters (or drag node: Freq / Gain)</td><td>Push to cycle</td></tr>
 <tr><td>Encoder 3</td><td>Attack/Sidechain</td><td>Push to cycle</td></tr>
 <tr><td>Encoder 7</td><td>Delay Send</td><td>—</td></tr>
@@ -4361,9 +4361,8 @@ FX and Mastering screens (new in <a href="https://github.com/ThingstoneGmbH/Trac
 </thead>
 <tbody>
 <tr><td>1</td><td>Toggle Filter On/Off</td></tr>
-<tr><td>2</td><td>Node Filter Type</td></tr>
+<tr><td>2</td><td>Next Filter Node (or touch a node)</td></tr>
 <tr><td>3</td><td>Toggle Compressor On/Off</td></tr>
-<tr><td>4</td><td>Pre Vol: compress before the track volume</td></tr>
 <tr><td>5</td><td>Compressor / Expander</td></tr>
 <tr><td>6</td><td>Ratio: 1:1 to 32:1, as expander 1:1.1 to 1:4</td></tr>
 <tr><td>7</td><td>Toggle Send</td></tr>
@@ -4423,6 +4422,43 @@ FX and Mastering screens (new in <a href="https://github.com/ThingstoneGmbH/Trac
 </thead>
 <tbody>
 <tr><td>Cut / Copy / Paste</td><td>Copy, Cut, Paste Track FX 2. Cut resets to default</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p><em>No labelled function on this screen: Record, Loop / Loop In / Loop Out, Cut Point.</em></p>
+<h2 id="track-sends"><a class="header" href="#track-sends">Track Sends</a></h2>
+<p><strong>Encoders</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Encoder</th><th>Turn</th><th>Push</th></tr>
+</thead>
+<tbody>
+<tr><td>All encoders</td><td>Send level / PRE or POST fader</td><td>Push to switch</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Encoders with Shift held</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Encoder</th><th>Turn</th><th>Push</th></tr>
+</thead>
+<tbody>
+<tr><td>All encoders</td><td>Send level, fine / PRE or POST fader</td><td>Push to switch</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Track buttons:</strong> all track buttons — Toggle Send On/Off</p>
+<p><strong>Track buttons with Shift held:</strong> all track buttons — Quick select Track; with the Track FX key (Shift + Master FX) held too: Solo / Un-solo</p>
+<p><strong>Buttons that work differently on this screen</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Button</th><th>Action</th><th>Shift + Button</th></tr>
+</thead>
+<tbody>
+<tr><td>Cut / Copy / Paste</td><td>Copy, Cut, Paste the Track’s Sends. Cut resets to default</td><td>—</td></tr>
 </tbody>
 </table>
 </div>
@@ -6989,14 +7025,44 @@ the profile hides is still reachable there.</li>
 <li>While <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> is held the track-button row shows every track’s state — <code>3 SOLO</code>, <code>2 MUTED</code> or just the number — so you can see at once why an edit makes no difference (the track is muted, or another track is soloed) without leaving the screen (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 </ul>
 <hr>
+<h3 id="track-signal-path"><a class="header" href="#track-signal-path">Track signal path</a></h3>
+<p>A track runs in the order of a mixing console (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>):</p>
+<pre><code>recording / input
+  → Channel · Polarity · Width      Track FX 2
+  → Insert                          INS SEND → your gear → INS RETURN / INS MIX
+  → Filter
+  → Compressor
+  → Track Sends set to PRE
+  → Mute · Volume
+  → Pan
+  → Delay Send · Reverb Send · Track Sends set to POST
+  → main mix and the track's meter
+</code></pre>
+<ul>
+<li>Insert, Filter and Compressor come <strong>before</strong> the volume. Moving a fader, muting the track or soloing another one changes the track’s level in the mix, not how hard the compressor or your outboard gear works</li>
+<li>The sends come <strong>after</strong> volume and Pan: turn a track down and its delay, reverb and aux sends follow; mute it and they fall silent</li>
+<li>An aux send switched to <code>PRE</code> on <a href="#track-sends-new-in-v121">Track Sends</a> is the exception: it leaves the track right after the compressor, so it ignores volume, Pan, Mute and Solo</li>
+<li>The Filter graph and the compressor display show the track before its volume, and they keep moving while the track is muted</li>
+<li>The track’s meter on the <a href="#track-mixer-1">Mixer</a> and the overviews shows what reaches the mix, after everything</li>
+</ul>
+<p><strong>Projects from v1.2.3 and earlier.</strong> There the volume, Pan and Mute came first, so the fader pushed the track into the compressor. Such a project is adjusted once when you open it: every compressor Threshold is raised by the amount its track’s fader is down, so the compression is what it was. Three things can still sound different:</p>
+<ul>
+<li>A track with <strong>volume automation</strong> and a compressor: the compression used to follow the fader moves and no longer does</li>
+<li>A compressor, saturator or other level-dependent gear on an <strong>insert</strong>: it now receives the track before its fader. If it works harder than before, turn <code>INS SEND</code> down by the amount the fader is down</li>
+<li><strong>Individual track outputs</strong> no longer follow volume, Pan and Mute — mix those on the desk they feed</li>
+</ul>
+<p>Do not take a project back to an older version once this one has opened it.</p>
+<hr>
 <h3 id="filter"><a class="header" href="#filter">Filter</a></h3>
 <ul>
-<li>4-node filter, per node choose a type with <code>Track Button 2</code>:
+<li>4-node filter, each node with its own type:
 <ul>
 <li>Low Pass / High Pass / Band Pass / Notch / Low Shelf / High Shelf / <strong>Bell</strong> (Bell since v1.2.0)</li>
 </ul>
 </li>
-<li><code>Encoder 1</code> selects a node, push toggles the node on/off</li>
+<li><code>Track Button 2</code> steps to the next node (1 → 2 → 3 → 4 → 1); its label shows the selected node</li>
+<li><code>Encoder 1</code> sets the type of the selected node, push toggles the node on/off. The list stops at both ends: Low Pass all the way left, Bell all the way right</li>
+<li>Until v1.2.3 the two were the other way round: <code>Encoder 1</code> selected the node and <code>Track Button 2</code> cycled the type (swapped since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 <li><code>Encoder 2</code> adjusts the node parameter, push cycles <strong>FREQ → Q → GAIN</strong> (Gain only for Shelf/Bell types)</li>
 <li><code>Track Button 1</code> toggles the whole filter on/off</li>
 <li><strong>Touch control</strong> (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>): tap a node on the graph to select it, drag to set frequency (horizontal) and gain (vertical, Shelf/Bell types)</li>
@@ -7009,7 +7075,7 @@ the profile hides is still reachable there.</li>
 <li><code>Encoder 4</code>: Release, <code>Encoder 5</code>: Threshold (0 to −70 dB since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>, −60 dB before), <code>Encoder 6</code>: Makeup gain</li>
 <li><code>Track Button 3</code>: on/off, <code>Track Button 6</code>: cycle Ratio</li>
 <li><code>Track Button 5</code> <code>COMPR</code> / <code>EXPAND</code> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>): switches the compressor into a downward expander. As <code>EXPAND</code> the Ratio button offers <code>1:1.1</code>, <code>1:1.25</code>, <code>1:1.5</code>, <code>1:1.75</code>, <code>1:2</code> and <code>1:4</code> instead of <code>1:1</code> … <code>32:1</code>, and the compressor works the other way round: everything <strong>below</strong> the Threshold is turned down, and what is above passes untouched. With <code>1:2</code> the level falls 2 dB for every dB it drops under the Threshold, with <code>1:1.25</code> only 1.25 dB. The ratios up to <code>1:2</code> push quiet passages down gently and leave some of the noise floor in; <code>1:4</code> is close to a noise gate. The first switch to <code>EXPAND</code> starts at <code>1:2</code>. Each mode remembers its own ratio, so you can switch back and forth to compare. Use it to push down bleed, noise or a ringing tail between phrases. Attack sets how fast it opens when the signal returns, Release how fast it closes; it never turns down by more than 48 dB</li>
-<li><code>Track Button 4</code> <code>PRE VOL</code> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>): off (the default), the track’s volume comes before the compressor, so turning the track up pushes it harder into the Threshold and Gain makes up the level. On, the compressor hears the track <strong>before</strong> its volume: moving the volume (or its automation) no longer changes how hard the compressor works, the way an insert on a mixer or a plugin in a DAW behaves. With a sidechain source the switch does nothing: the compressor then listens to the source before its fader anyway</li>
+<li>The compressor sits <strong>before</strong> the track’s volume, like an insert on a mixer or a plugin in a DAW: the fader and its automation do not change how hard it works (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>). Up to v1.2.3 the volume came first; see <a href="#track-signal-path">Track signal path</a></li>
 <li>Gain-reduction ladder: green on top = no gain reduction, segments extend down into red as the compressor works</li>
 </ul>
 <h4 id="sidechain-since-v124-snapshot"><a class="header" href="#sidechain-since-v124-snapshot">Sidechain (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</a></h4>
@@ -7019,7 +7085,7 @@ the profile hides is still reachable there.</li>
 <li>A <strong>muted</strong> source still triggers the compressor — record a kick on a spare track, mute it, and use it to duck another track</li>
 <li>The Fader of the source does not change how hard the compressor works; set that with Threshold</li>
 <li>Which track number the source has makes no difference</li>
-<li>Without a sidechain source the compressor listens to its own track, after the Filter</li>
+<li>Without a sidechain source the compressor listens to its own track, after the Filter and before the volume</li>
 </ul>
 <p>Up to v1.2.3 the compressor heard the source after its Mute and Fader, and after its Filter and Compressor if the source had a lower track number. Projects that use a sidechain can need a new Threshold.</p>
 <hr>
@@ -7028,6 +7094,7 @@ the profile hides is still reachable there.</li>
 <li><code>Encoder 7</code>: Delay Send, <code>Encoder 8</code>: Reverb Send</li>
 <li><code>Track Button 7</code> / <code>Track Button 8</code>: toggle the sends on/off</li>
 <li>Delay/Reverb sends are <strong>true sends</strong> — the send taps a copy of the signal, the dry track level is never attenuated (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
+<li>They are taken after the track’s volume, Pan and Mute (post-fader)</li>
 </ul>
 <hr>
 <h3 id="track-fx-2--channel-polarity-width-inserts-since-v124-snapshot"><a class="header" href="#track-fx-2--channel-polarity-width-inserts-since-v124-snapshot">Track FX 2 — Channel, Polarity, Width, Inserts (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</a></h3>
@@ -7036,7 +7103,7 @@ the profile hides is still reachable there.</li>
 <ul>
 <li>Press <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_plus-dark.svg"><img alt="plus" src="icons/individual/track8_plus-light.svg" width="12"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_master-fx-dark.svg"><img alt="master-fx" src="icons/individual/track8_master-fx-light.svg" width="24"></picture> again while on Track FX</li>
 <li>The three slots run left to right in signal order: <strong>Channel</strong> picks what goes into the track, <strong>Polarity</strong> flips that, <strong>Width</strong> shapes the image of the result</li>
-<li>All three act <strong>before the fader and Pan</strong>, so a stereo track can be narrowed to mono and then placed with Pan</li>
+<li>All three act <strong>before the insert, the Filter, the Compressor, the fader and Pan</strong>, so a stereo track can be narrowed to mono and then placed with Pan</li>
 <li>They are non-destructive: the recording on tape is not changed. Monitored input runs through them as well, so a polarity flip is audible while you place the microphones</li>
 <li><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> + <code>Track Button</code> → quick-select another track</li>
 </ul>
@@ -7074,7 +7141,7 @@ the profile hides is still reachable there.</li>
 <p><strong>Inserts: INS SEND, INS RETURN, INS MIX</strong> (<code>Encoder 6</code>, <code>7</code>, <code>8</code>, <code>Track Button 6</code> on/off)</p>
 <p>With an external audio interface, a track can run through outboard gear: it leaves on its insert send and comes back on its insert return (mapped on the <code>INSERTS</code> page of the Audio settings — see <a href="#external-audio-v110">External Audio</a>). The three faders follow the signal from left to right:</p>
 <ul>
-<li><code>INS SEND</code> (<code>Encoder 6</code>): level sent to the gear, -24 to +24 dB, 0 dB = the track as it leaves the fader. Use it to push a compressor or saturator harder than the level on tape allows, without touching the fader</li>
+<li><code>INS SEND</code> (<code>Encoder 6</code>): level sent to the gear, -24 to +24 dB, 0 dB = the track at the level on tape. Use it to push a compressor or saturator harder, or to back it off</li>
 <li><code>INS RETURN</code> (<code>Encoder 7</code>): level of what comes back, -24 to +24 dB. Bring a hot device down, or a quiet one up</li>
 <li><code>INS MIX</code> (<code>Encoder 8</code>): 0 % is the track alone, 100 % the returned signal alone, anything between is a parallel blend</li>
 <li><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> while turning → fine steps (0.1 dB)</li>
@@ -7082,7 +7149,7 @@ the profile hides is still reachable there.</li>
 <li><code>Track Button 6</code> switches the whole insert <strong>on / off</strong>, for a quick comparison with and without the gear. Off plays the dry track, whatever <code>INS MIX</code> says; the change is a short crossfade. The send keeps running while the insert is off, so the gear stays fed and the comparison is immediate. The faders can still be set while it is off</li>
 <li>The three slots are always on the page. A slot is <strong>dimmed</strong> when the track does not have it: <code>INS SEND</code> needs an insert send mapped, <code>INS RETURN</code> and <code>INS MIX</code> an insert return. With the internal soundcard all three are dimmed and <code>Track Button 6</code> reads <code>NO INSERT</code>. A dimmed slot does not react to its encoder. The slots also dim while the insert is switched off</li>
 <li><code>INS RETURN</code> and <code>INS MIX</code> can be automated (the Return lanes in <a href="#editing-audio">Audio Edit</a>). <code>INS SEND</code> is not automated</li>
-<li>The send is taken <strong>after the fader and Pan</strong>, so the fader still sets how hard the gear is driven; <code>INS SEND</code> trims that on top. If you use the insert sends as individual track outputs to an external mixer, <code>INS SEND</code> is simply the output level of the track</li>
+<li>The insert sits <strong>before the fader, Pan and Mute</strong> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>): <code>INS SEND</code> alone sets how hard the gear is driven, and the gear stays fed while the track is muted or another track is soloed. What comes back goes on through Filter and Compressor, and the fader, Pan and Mute then act on the result. If you use the insert sends as individual track outputs to an external mixer, <code>INS SEND</code> is the output level of the track and the mixing happens on that mixer. Up to v1.2.3 the send was taken after the fader and Pan</li>
 <li>Up to v1.2.3 return level and mix were encoder modes of the Audio Overview (the level from -60 to 0 dB)</li>
 </ul>
 <p><strong>Good to know</strong></p>
@@ -7100,7 +7167,19 @@ the profile hides is still reachable there.</li>
 <li>Press <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_plus-dark.svg"><img alt="plus" src="icons/individual/track8_plus-light.svg" width="12"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_master-fx-dark.svg"><img alt="master-fx" src="icons/individual/track8_master-fx-light.svg" width="24"></picture> again while on Track FX 2</li>
 <li><code>Encoders 1-8</code> set the send level for sends 1-8</li>
 <li><code>Track Buttons 1-8</code> toggle each send on/off; <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> + <code>Track Button</code> selects the track</li>
-<li>Sends are true post-fader sends, summed per bus across all tracks and routed straight to the output pairs configured under <code>SENDS</code> in the Audio settings — see <a href="#external-audio-v110">External Audio</a></li>
+<li>The sends are summed per bus across all tracks and routed straight to the output pairs configured under <code>SENDS</code> in the Audio settings — see <a href="#external-audio-v110">External Audio</a></li>
+</ul>
+<p><strong>PRE / POST</strong> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</p>
+<p>Every send shows <code>POST</code> or <code>PRE</code> in the top left corner of its box. It is set per track and per send:</p>
+<ul>
+<li><code>POST</code> (the default): the send is taken after the track’s volume, Pan and Mute. It follows the fader, sits where the track is panned, and falls silent when the track is muted or another track is soloed. Use it for effects — a reverb or delay on the outboard gear stays in proportion to the track</li>
+<li><code>PRE</code>: the send is taken right after the compressor, before volume, Pan and Mute. Only the send level sets how loud it is, it is not panned, and it keeps playing while the track is muted or another track is soloed. Use it for a headphone or monitor mix that must not change when you move the faders of the main mix, or to feed gear from a track you do not want to hear dry</li>
+<li><strong>Push</strong> an <code>Encoder</code> to switch what it turns — the <code>^</code> above each send marks the push. The <code>PRE</code>/<code>POST</code> tag lights up: turn clockwise for <code>PRE</code>, anticlockwise for <code>POST</code>. Push again to get back to the send level</li>
+<li>The selection stays when you select another track, so you can set the same send on several tracks in a row; it returns to the send level when you leave the page</li>
+<li>Copy / Cut / Paste carry the switch along with level and on/off; Cut puts every send back to <code>POST</code></li>
+<li>The switch is not automated, and a MIDI-learned send control always moves the send level</li>
+<li>The meter of a <code>PRE</code> send keeps moving while its track is muted</li>
+<li>Projects from earlier versions open with every send on <code>POST</code>, which is how they sounded</li>
 </ul>
 <hr>
 <h3 id="important-note"><a class="header" href="#important-note">Important Note</a></h3>
@@ -7233,14 +7312,15 @@ the profile hides is still reachable there.</li>
 <h3 id="inserts-renamed-from-sendreturns-in-v121"><a class="header" href="#inserts-renamed-from-sendreturns-in-v121">INSERTS (renamed from Send/Returns in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</a></h3>
 <ul>
 <li>Per-track <strong>insert send</strong> and <strong>insert return</strong> for external processing</li>
-<li>The insert send taps the track <strong>post volume/pan, pre track-FX</strong>, through the <code>INS SEND</code> fader</li>
-<li>The return is blended back in before the Track FX</li>
+<li>The insert send taps the track <strong>before volume, Pan and Mute</strong> and before the Track FX, through the <code>INS SEND</code> fader (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>); up to v1.2.3 it was taken after volume and Pan</li>
+<li>The return is blended back in before the Track FX; volume, Pan and Mute then act on the result</li>
+<li>A track with only an insert send mapped is an individual output taken before the fader — see <a href="#track-signal-path">Track signal path</a></li>
 </ul>
 <h3 id="sends-new-in-v121"><a class="header" href="#sends-new-in-v121">SENDS (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</a></h3>
 <ul>
 <li>Map each of the <strong>8 aux send buses</strong> to a hardware output pair</li>
 <li>One channel mapped = mono, both = stereo; channels can be set to <code>-</code></li>
-<li>Send levels are set per track on the <strong>Track Sends</strong> screen — see <a href="#effects--mastering">Effects &amp; Mastering</a></li>
+<li>Send levels are set per track on the <strong>Track Sends</strong> screen, and so is whether a send is taken before (<code>PRE</code>) or after (<code>POST</code>) the track’s fader — see <a href="#effects--mastering">Effects &amp; Mastering</a></li>
 </ul>
 <h3 id="external"><a class="header" href="#external">EXTERNAL</a></h3>
 <ul>
