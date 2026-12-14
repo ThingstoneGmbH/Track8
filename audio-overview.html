@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-6ddbadf2.js";
+            window.path_to_searchindex_js = "searchindex-82bad88a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-c1567bff.js"></script>
@@ -315,13 +315,13 @@ audio — show their progress as a percentage bar while the tape is rewritten</l
 <li>With record armed in <code>AUDIO</code> or <code>A+A</code> the waveform of the tracks being recorded turns red: this audio will be replaced. In <code>ATM</code> mode the waveform keeps its normal colour, here and in <a href="editing-audio.html">Audio Edit</a>, because no audio is recorded; the red border still shows that a pass is armed (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 <li>With <code>A || M</code> recording, automation is only written when the audio side records. A MIDI recording never writes automation, also not when you turn encoders on the Track FX screens while it runs (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 <li>A recorded automation pass undoes as a <strong>single step</strong>, however many tracks and parameters were ridden (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
-<li>The <a href="mixer.html">Track Mixer</a> can arm an automation pass directly: pressing <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> there switches to <code>ATM</code> automatically (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
+<li>The <a href="mixer.html">Track Mixer</a> can arm an automation pass directly: pressing <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> there records in <code>ATM</code>, whatever mode is selected here (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>). So do the three <a href="effects-and-mastering.html#-track-fx">Track FX pages</a>. The mode selected here is not changed by that: come back here with record still armed and it applies again at once. Only a take that is already running keeps the mode it started with (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 </ul>
 <img alt="Audio Overview in A+A mode with volume automation curves" src="images/annotated/audio-overview-automation-detail.png" width="900">
 <p>While record is armed, a small <strong>tab on the red border</strong> at the bottom centre names the recording mode, on every screen. So wherever you are when the border is up, you can see whether audio, automation or both will be written. Touch the tab to cycle the mode, exactly like the input meter. Its outline is faded while armed and solid while the recording runs, like the border (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>).</p>
 <ul>
 <li>On the Audio Overview the tab takes the place of the streaming indicator while record is armed</li>
-<li>On the <a href="mixer.html">Track Mixer</a> the tab shows the mode but does not change it; touching it there tells you to change the mode here</li>
+<li>On the <a href="mixer.html">Track Mixer</a> and the Track FX pages the tab shows the mode but does not change it; touching it there tells you to change the mode here.</li>
 <li>On the MIDI screens the tab only appears with <code>A &amp;&amp; M</code> recording switched on in the <a href="settings-and-projects.html">Project Settings</a>; with <code>A || M</code> no audio is recorded there</li>
 </ul>
 <img width="900" alt="Audio Edit with record armed in ATM mode: the mode tab on the bottom border, the waveform in its normal colour" src="images/screens/AudioEdit-RecordMode.png" />

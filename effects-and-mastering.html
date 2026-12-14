@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-6ddbadf2.js";
+            window.path_to_searchindex_js = "searchindex-82bad88a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-c1567bff.js"></script>
@@ -186,6 +186,7 @@
 <li><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_master-fx-dark.svg"><img alt="master-fx" src="icons/individual/track8_master-fx-light.svg" width="24"></picture> → Master FX. Press again to cycle <strong>Master FX → Mastering → External Inputs</strong> (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>; External Inputs only with an external interface, see <a href="external-audio.html">External Audio</a>)</li>
 <li><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_plus-dark.svg"><img alt="plus" src="icons/individual/track8_plus-light.svg" width="12"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_master-fx-dark.svg"><img alt="master-fx" src="icons/individual/track8_master-fx-light.svg" width="24"></picture> → Track FX. Press again to cycle <strong>Track FX → Track FX 2 → Track Sends</strong> (the page changes when you release the key, so the held key can solo — see <a href="#-track-fx">Track FX</a>) (Track Sends new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>, only with an external interface; Track FX 2 (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>))</li>
 <li>The arrow keys are free in all FX screens — navigate the tape without leaving the screen (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
+<li><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> on Track FX, Track FX 2 and Track Sends arms an automation pass, as on the <a href="mixer.html#automation">Mixer</a>: press Play and turn the encoders, and the moves are written into the track’s automation lanes. The pass records in <code>ATM</code> (automation only), so it never touches audio. The <a href="audio-overview.html#-recording-modes-since-v112">recording mode</a> you selected is not changed: it applies again as soon as you are back on the Audio Overview. On Master FX and Mastering <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> has no function: their values are not automated (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 </ul>
 <h3 id="-copy--cut--paste-fx-values-new-in-v121"><a class="header" href="#-copy--cut--paste-fx-values-new-in-v121">📋 Copy / Cut / Paste FX values (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</a></h3>
 <p>On every FX screen the edit keys work on the <strong>whole view’s values</strong> instead of tape audio:</p>
@@ -241,11 +242,11 @@
 <ul>
 <li>4-node filter, each node with its own type:
 <ul>
-<li>Low Pass / High Pass / Band Pass / Notch / Low Shelf / High Shelf / <strong>Bell</strong> (Bell since v1.2.0)</li>
+<li>Low Pass / Low Shelf / Band Pass / Notch / <strong>Bell</strong> / High Shelf / High Pass (Bell since v1.2.0)</li>
 </ul>
 </li>
 <li><code>Track Button 2</code> steps to the next node (1 → 2 → 3 → 4 → 1); its label shows the selected node</li>
-<li><code>Encoder 1</code> sets the type of the selected node, push toggles the node on/off. The list stops at both ends: Low Pass all the way left, Bell all the way right</li>
+<li><code>Encoder 1</code> sets the type of the selected node, push toggles the node on/off. The types are laid out like the spectrum, from the low end to the high end, and the list stops at both ends: Low Pass all the way left, High Pass all the way right</li>
 <li>Until v1.2.3 the two were the other way round: <code>Encoder 1</code> selected the node and <code>Track Button 2</code> cycled the type (swapped since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 <li><code>Encoder 2</code> adjusts the node parameter, push cycles <strong>FREQ → Q → GAIN</strong> (Gain only for Shelf/Bell types)</li>
 <li><code>Track Button 1</code> toggles the whole filter on/off</li>

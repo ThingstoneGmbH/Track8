@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-6ddbadf2.js";
+            window.path_to_searchindex_js = "searchindex-82bad88a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-c1567bff.js"></script>
@@ -310,7 +310,17 @@ the <a href="#controls--shortcuts-reference">Controls &amp; Shortcuts Reference<
 <ul>
 <li>Control the parameters shown at the top of the screen</li>
 <li>Press an encoder to switch its parameter mode</li>
-<li>A <code>^</code> symbol marks encoders that have a secondary push function (since v1.1.3)</li>
+<li>Two marks in the top right corner of an encoder’s label tell you what a
+push does:
+<ul>
+<li><code>^</code> — the push <strong>switches</strong> what the encoder controls: its next
+parameter or setting (since v1.1.3)</li>
+<li>a dot <code>●</code> — the push <strong>does something</strong>: it starts, applies or
+confirms, takes the playhead position, re-rolls a random value or opens
+a page. The dot only shows while the push has something to do
+(since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
+</ul>
+</li>
 <li>Hold <strong>SHIFT</strong> while turning for fine-grained steps (since v1.1.4)</li>
 <li>Hold <strong>SHIFT</strong> while pressing to switch encoder modes without the mode
 overlay interruption (since v1.1.2)</li>
@@ -4377,11 +4387,12 @@ FX and Mastering screens (new in <a href="https://github.com/ThingstoneGmbH/Trac
 <tr><th>Button</th><th>Action</th><th>Shift + Button</th></tr>
 </thead>
 <tbody>
+<tr><td>Record</td><td>Record Automation</td><td>Abort Take (while recording)</td></tr>
 <tr><td>Cut / Copy / Paste</td><td>Copy, Cut, Paste Track FX. Cut resets to default</td><td>—</td></tr>
 </tbody>
 </table>
 </div>
-<p><em>No labelled function on this screen: Record, Loop / Loop In / Loop Out, Cut Point.</em></p>
+<p><em>No labelled function on this screen: Loop / Loop In / Loop Out, Cut Point.</em></p>
 <h2 id="track-fx-2"><a class="header" href="#track-fx-2">Track FX 2</a></h2>
 <p><strong>Encoders</strong></p>
 <div class="table-wrapper">
@@ -4421,11 +4432,12 @@ FX and Mastering screens (new in <a href="https://github.com/ThingstoneGmbH/Trac
 <tr><th>Button</th><th>Action</th><th>Shift + Button</th></tr>
 </thead>
 <tbody>
+<tr><td>Record</td><td>Record Automation</td><td>Abort Take (while recording)</td></tr>
 <tr><td>Cut / Copy / Paste</td><td>Copy, Cut, Paste Track FX 2. Cut resets to default</td><td>—</td></tr>
 </tbody>
 </table>
 </div>
-<p><em>No labelled function on this screen: Record, Loop / Loop In / Loop Out, Cut Point.</em></p>
+<p><em>No labelled function on this screen: Loop / Loop In / Loop Out, Cut Point.</em></p>
 <h2 id="track-sends"><a class="header" href="#track-sends">Track Sends</a></h2>
 <p><strong>Encoders</strong></p>
 <div class="table-wrapper">
@@ -4458,11 +4470,12 @@ FX and Mastering screens (new in <a href="https://github.com/ThingstoneGmbH/Trac
 <tr><th>Button</th><th>Action</th><th>Shift + Button</th></tr>
 </thead>
 <tbody>
+<tr><td>Record</td><td>Record Automation</td><td>Abort Take (while recording)</td></tr>
 <tr><td>Cut / Copy / Paste</td><td>Copy, Cut, Paste the Track’s Sends. Cut resets to default</td><td>—</td></tr>
 </tbody>
 </table>
 </div>
-<p><em>No labelled function on this screen: Record, Loop / Loop In / Loop Out, Cut Point.</em></p>
+<p><em>No labelled function on this screen: Loop / Loop In / Loop Out, Cut Point.</em></p>
 <h2 id="master-fx"><a class="header" href="#master-fx">Master FX</a></h2>
 <p><strong>Encoders</strong></p>
 <div class="table-wrapper">
@@ -5215,13 +5228,13 @@ audio — show their progress as a percentage bar while the tape is rewritten</l
 <li>With record armed in <code>AUDIO</code> or <code>A+A</code> the waveform of the tracks being recorded turns red: this audio will be replaced. In <code>ATM</code> mode the waveform keeps its normal colour, here and in <a href="#editing-audio">Audio Edit</a>, because no audio is recorded; the red border still shows that a pass is armed (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 <li>With <code>A || M</code> recording, automation is only written when the audio side records. A MIDI recording never writes automation, also not when you turn encoders on the Track FX screens while it runs (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 <li>A recorded automation pass undoes as a <strong>single step</strong>, however many tracks and parameters were ridden (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
-<li>The <a href="#track-mixer-1">Track Mixer</a> can arm an automation pass directly: pressing <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> there switches to <code>ATM</code> automatically (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
+<li>The <a href="#track-mixer-1">Track Mixer</a> can arm an automation pass directly: pressing <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> there records in <code>ATM</code>, whatever mode is selected here (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>). So do the three <a href="#-track-fx">Track FX pages</a>. The mode selected here is not changed by that: come back here with record still armed and it applies again at once. Only a take that is already running keeps the mode it started with (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 </ul>
 <img alt="Audio Overview in A+A mode with volume automation curves" src="images/annotated/audio-overview-automation-detail.png" width="900">
 <p>While record is armed, a small <strong>tab on the red border</strong> at the bottom centre names the recording mode, on every screen. So wherever you are when the border is up, you can see whether audio, automation or both will be written. Touch the tab to cycle the mode, exactly like the input meter. Its outline is faded while armed and solid while the recording runs, like the border (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>).</p>
 <ul>
 <li>On the Audio Overview the tab takes the place of the streaming indicator while record is armed</li>
-<li>On the <a href="#track-mixer-1">Track Mixer</a> the tab shows the mode but does not change it; touching it there tells you to change the mode here</li>
+<li>On the <a href="#track-mixer-1">Track Mixer</a> and the Track FX pages the tab shows the mode but does not change it; touching it there tells you to change the mode here.</li>
 <li>On the MIDI screens the tab only appears with <code>A &amp;&amp; M</code> recording switched on in the <a href="#settings--projects">Project Settings</a>; with <code>A || M</code> no audio is recorded there</li>
 </ul>
 <img width="900" alt="Audio Edit with record armed in ATM mode: the mode tab on the bottom border, the waveform in its normal colour" src="images/screens/AudioEdit-RecordMode.png" />
@@ -5586,7 +5599,7 @@ Input Gain → Track Volume → Master FX → Mastering → Output</p>
 </ul>
 <hr>
 <h3 id="lfo"><a class="header" href="#lfo">〰️ LFO (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.2">v1.2.2</a>)</a></h3>
-<p>On any automation lane (Volume, Pan, TrackFX, Return) Encoder 5 reads <code>LFO</code>. Push it to generate an LFO into the region between the surrounding Markers. The LFO is written into the lane while you dial it in, so you see it in the lane and hear it during playback right away. While the LFO is open its three values are shown in the colour of a pending Nudge.</p>
+<p>On any automation lane (Volume, Pan, TrackFX, Return) Encoder 5 reads <code>LFO</code>. Push it to generate an LFO into the region between the surrounding Markers. The LFO is written into the lane while you dial it in, so you see it in the lane and hear it during playback right away. While the LFO is open its three values are shown in the colour of a pending Nudge. The dot <code>●</code> next to <code>LFO</code>, and next to <code>RATE</code> once the LFO is open, marks the push that starts and applies it; the <code>^</code> on the two encoders beside it marks pushes that only switch a setting (see <a href="#user-interface">User Interface</a>).</p>
 <img width="900" alt="An LFO being dialled in on the Volume lane" src="images/screens/AudioEdit-Lfo.png" />
 <div class="table-wrapper">
 <table>
@@ -5880,7 +5893,7 @@ Input Gain → Track Volume → Master FX → Mastering → Output</p>
 </div>
 <p>Notes:</p>
 <ul>
-<li><code>REVERB</code> is the <a href="master-fx.html">Master FX reverb</a> with the same four programs — <code>MODERN</code> (the dense plate the group started with), <code>HALL</code>, <code>AMBIENCE</code> and <code>GATED</code> — and the same parameters: SIZE, DAMP, WIDTH, PREDEL and, for <code>GATED</code>, GATE. The <code>^</code> in the encoder’s corner marks the pushes, as elsewhere on the screen (SIZE cycles the program, Encoder 5 cycles its parameter).</li>
+<li><code>REVERB</code> is the <a href="master-fx.html">Master FX reverb</a> with the same four programs — <code>MODERN</code> (the dense plate the group started with), <code>HALL</code>, <code>AMBIENCE</code> and <code>GATED</code> — and the same parameters: SIZE, DAMP, WIDTH, PREDEL and, for <code>GATED</code>, GATE. The <code>^</code> in the encoder’s corner marks the pushes that switch something, as elsewhere on the screen (SIZE cycles the program, Encoder 5 cycles its parameter).</li>
 <li><code>DELAY</code> / <code>PINGPONG</code> / <code>REVERB</code> are printed into the clip: inside the region <code>MIX</code> crossfades the dry signal with the effect, and the tail keeps running past <code>END</code> on top of the rest of the clip (up to 6 s, cut at the clip end). A printed tail can be reversed, granulated or resonated afterwards. The delay time is capped at 2 s</li>
 <li>While un-applied, <code>DELAY</code> / <code>PINGPONG</code> mark each repeat above the waveform (fading with <code>FEEDBACK</code>; <code>PINGPONG</code> alternates top and bottom for left and right) and <code>REVERB</code> draws its decay envelope over the region: as tall as <code>MIX</code> at <code>START</code>, falling away over the tail’s length</li>
 <li><code>CONVOLVE</code> switches Encoder 1 to <code>JUMP</code> mode (millisecond steps) when you select it and puts the previous mode back when you select another group — an impulse span has nothing to do with bars. Push Encoder 1 to get the <code>GRID</code> back while in the group (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
@@ -6503,7 +6516,7 @@ fits on screen; otherwise the view stays on the part nearest the cursor
 <p>With <code>SCALE</code> at <code>CHROMA</code> (the default) a degree is a semitone, so the degree-based controls behave chromatically until you pick a scale.</p>
 <hr>
 <h2 id="pages-and-groups-track-buttons-1"><a class="header" href="#pages-and-groups-track-buttons-1">Pages and Groups (Track Buttons)</a></h2>
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> + Track Button 1–7 selects a page, Track Buttons 1–7 select a group on the current page, and Track Button 8 stays <code>APPLY</code>. The current page is shown at the top left of the roll as <code>[EDIT]</code>, <code>[GEN]</code>, <code>[MOD]</code> or <code>[RHYTHM]</code>. Switching page or group (or re-pressing the current group) <strong>discards</strong> any un-applied settings of the current group. <code>^</code> in an encoder’s corner marks a push.</p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> + Track Button 1–7 selects a page, Track Buttons 1–7 select a group on the current page, and Track Button 8 stays <code>APPLY</code>. The current page is shown at the top left of the roll as <code>[EDIT]</code>, <code>[GEN]</code>, <code>[MOD]</code> or <code>[RHYTHM]</code>. Switching page or group (or re-pressing the current group) <strong>discards</strong> any un-applied settings of the current group. In an encoder’s corner <code>^</code> marks a push that switches its parameter and a dot <code>●</code> a push that does something (see <a href="#user-interface">User Interface</a>).</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -6774,8 +6787,10 @@ the profile hides is still reachable there.</li>
 </ul>
 <h2 id="automation"><a class="header" href="#automation">Automation</a></h2>
 <ul>
-<li>Press <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> to arm an automation-recording pass right from the mixer: the recording mode switches to <code>ATM</code> (automation only — recording from this screen never touches audio) and Record is armed; press Play and ride away (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
-<li>While Record is armed, the tab on the red border at the bottom centre shows the <a href="#-recording-modes-since-v112">recording mode</a>. On the mixer it is a display only: the mode is changed on the <a href="#audio-overview-1">Audio Overview</a>, so that Record on the mixer stays an automation pass (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
+<li>Press <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> to arm an automation-recording pass right from the mixer: the pass records in <code>ATM</code> (automation only — recording from this screen never touches audio); press Play and ride away (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
+<li><code>ATM</code> applies to the mixer only; the <a href="#-recording-modes-since-v112">recording mode</a> you selected on the Audio Overview is not changed. Switch to the Audio Overview with record still armed and your own mode is back at once; return to the mixer and the pass is <code>ATM</code> again. A take that is running keeps the mode it started with on every screen. Before, the mixer left <code>ATM</code> selected, and the next take on the overview recorded no audio (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
+<li><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> does the same on the three <a href="#-track-fx">Track FX pages</a> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
+<li>While Record is armed, the tab on the red border at the bottom centre shows the <a href="#-recording-modes-since-v112">recording mode</a>. On the mixer it is a display only: the mode is changed on the <a href="#audio-overview-1">Audio Overview</a>, so that Record on the mixer stays an automation pass. Touching the tab on the Audio Overview or in Audio Edit changes your own mode, as always (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 <li>In <code>ATM</code> mode <strong>every</strong> track records: turning any strip’s encoder writes into its automation lane — no track selection or arming needed (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
 <li>While an automation-recording pass is running (<code>ATM</code>, or <code>A+A</code> started from the <a href="#audio-overview-1">Audio Overview</a>), the value flashes in the recording color while writing</li>
 <li>A recorded automation pass undoes as a <strong>single step</strong>, no matter how many tracks and parameters you rode (in <code>A+A</code> mode the audio take and the automation pass are separate undo steps) (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
@@ -7002,6 +7017,7 @@ the profile hides is still reachable there.</li>
 <li><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_master-fx-dark.svg"><img alt="master-fx" src="icons/individual/track8_master-fx-light.svg" width="24"></picture> → Master FX. Press again to cycle <strong>Master FX → Mastering → External Inputs</strong> (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>; External Inputs only with an external interface, see <a href="#external-audio-v110">External Audio</a>)</li>
 <li><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_plus-dark.svg"><img alt="plus" src="icons/individual/track8_plus-light.svg" width="12"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_master-fx-dark.svg"><img alt="master-fx" src="icons/individual/track8_master-fx-light.svg" width="24"></picture> → Track FX. Press again to cycle <strong>Track FX → Track FX 2 → Track Sends</strong> (the page changes when you release the key, so the held key can solo — see <a href="#-track-fx">Track FX</a>) (Track Sends new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>, only with an external interface; Track FX 2 (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>))</li>
 <li>The arrow keys are free in all FX screens — navigate the tape without leaving the screen (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</li>
+<li><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> on Track FX, Track FX 2 and Track Sends arms an automation pass, as on the <a href="#automation">Mixer</a>: press Play and turn the encoders, and the moves are written into the track’s automation lanes. The pass records in <code>ATM</code> (automation only), so it never touches audio. The <a href="#-recording-modes-since-v112">recording mode</a> you selected is not changed: it applies again as soon as you are back on the Audio Overview. On Master FX and Mastering <picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_arm-record-dark.svg"><img alt="record" src="icons/individual/track8_arm-record-light.svg" width="24"></picture> has no function: their values are not automated (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 </ul>
 <h3 id="-copy--cut--paste-fx-values-new-in-v121"><a class="header" href="#-copy--cut--paste-fx-values-new-in-v121">📋 Copy / Cut / Paste FX values (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>)</a></h3>
 <p>On every FX screen the edit keys work on the <strong>whole view’s values</strong> instead of tape audio:</p>
@@ -7057,11 +7073,11 @@ the profile hides is still reachable there.</li>
 <ul>
 <li>4-node filter, each node with its own type:
 <ul>
-<li>Low Pass / High Pass / Band Pass / Notch / Low Shelf / High Shelf / <strong>Bell</strong> (Bell since v1.2.0)</li>
+<li>Low Pass / Low Shelf / Band Pass / Notch / <strong>Bell</strong> / High Shelf / High Pass (Bell since v1.2.0)</li>
 </ul>
 </li>
 <li><code>Track Button 2</code> steps to the next node (1 → 2 → 3 → 4 → 1); its label shows the selected node</li>
-<li><code>Encoder 1</code> sets the type of the selected node, push toggles the node on/off. The list stops at both ends: Low Pass all the way left, Bell all the way right</li>
+<li><code>Encoder 1</code> sets the type of the selected node, push toggles the node on/off. The types are laid out like the spectrum, from the low end to the high end, and the list stops at both ends: Low Pass all the way left, High Pass all the way right</li>
 <li>Until v1.2.3 the two were the other way round: <code>Encoder 1</code> selected the node and <code>Track Button 2</code> cycled the type (swapped since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 <li><code>Encoder 2</code> adjusts the node parameter, push cycles <strong>FREQ → Q → GAIN</strong> (Gain only for Shelf/Bell types)</li>
 <li><code>Track Button 1</code> toggles the whole filter on/off</li>
@@ -7638,8 +7654,8 @@ holding the project you are in: that one always comes back on the current
 project, and it is the disk the browser opens on.</p>
 <ul>
 <li><strong>Push</strong> on a disk opens <strong>RENAME DISK</strong>: rename it (and change its
-colour) for every project in it. The <code>^</code> on the caption shows whenever
-push does something.</li>
+colour) for every project in it. The dot <code>●</code> on the caption shows
+whenever push does something.</li>
 <li><picture><source media="(prefers-color-scheme: dark)" srcset="icons/individual/track8_shift-dark.svg"><img alt="shift" src="icons/individual/track8_shift-light.svg" width="24"></picture> + push on a disk <strong>deletes the disk</strong> after a confirmation. The
 projects are kept; they move to <code>UNLABELED</code>.</li>
 </ul>
@@ -7885,7 +7901,7 @@ screen and press <strong>UTILITY</strong> (Track 2) — or simply press <strong>
 (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>). <strong>EXIT</strong> (Track 1) returns to Settings.</p>
 <img alt="Utility" src="images/screens/Utilities.png" width="900">
 <h2 id="settings-1"><a class="header" href="#settings-1">Settings</a></h2>
-<p>Encoders with a <code>^</code> symbol do something when pushed: most hold more than one setting (push to cycle), <strong>CLICK</strong> plays its sound.</p>
+<p>Encoders with a <code>^</code> hold more than one setting: push to cycle. The dot <code>●</code> on <strong>CLICK</strong> marks a push that does something — it plays the click sound (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>).</p>
 <div class="table-wrapper">
 <table>
 <thead>
