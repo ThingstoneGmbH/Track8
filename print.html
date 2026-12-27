@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-82bad88a.js";
+            window.path_to_searchindex_js = "searchindex-d1a09500.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-c1567bff.js"></script>
@@ -7361,6 +7361,10 @@ the profile hides is still reachable there.</li>
 <ul>
 <li>On iPad and Mac every loaded slot of the plugin rack (<code>UTILITY</code> → <code>AU RACK</code>) appears as one more stereo pair on each of these pages, named after the plugin and listed after the interface’s channels — a plugin’s outputs on the input pages (<code>TRK IN</code>, insert return, <code>EXTERNAL</code>), its inputs on the output pages (insert send, <code>SENDS</code>, <code>MAIN OUT</code>). See <a href="#plugins-auv3">Companion App → Plugins</a> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.3">v1.2.3</a>)</li>
 </ul>
+<h3 id="other-apps-companion-app"><a class="header" href="#other-apps-companion-app">Other apps (companion app)</a></h3>
+<ul>
+<li>On iPad and iPhone the app channels <code>APP 1</code> to <code>APP 16</code> connect other music apps: as inputs through the Track8 Send plugin, as outputs on <code>SENDS</code> and <code>MAIN OUT</code> through Track8 Return. See <a href="#recording-other-apps">Companion App → Recording other apps</a> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
+</ul>
 <h3 id="io-names"><a class="header" href="#io-names">IO NAMES</a></h3>
 <img alt="Audio I/O Mapping" src="images/screens/AudioIoMapping.png" width="900">
 <ul>
@@ -7403,7 +7407,7 @@ the profile hides is still reachable there.</li>
 <ul>
 <li>Arm tracks first:
 <ul>
-<li>Hold <code>Track Button</code> + press <code>Record</code></li>
+<li>Hold <code>Track Button</code> + press <code>Record</code> (with a mouse in the Mac app: <a href="#using-a-mouse-mac">click and hold</a>)</li>
 <li>Any track can be armed; a track without an input records silence (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>; before, only tracks with an input could be armed)</li>
 </ul>
 </li>
@@ -8088,11 +8092,6 @@ for DIRECT, left for JACK; the audio restarts. DIRECT offers every buffer
 size from 48 to 144 frames on the built-in card and on USB interfaces;
 switching back to JACK moves the buffer to the nearest size JACK offers
 (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
-<li>On units from the second production batch, one more line shows the
-<strong>power controller</strong>: its firmware version, the supply voltage now and the
-lowest since switching on, and why the unit last switched off (for
-example <code>last off: brown-out 7.1 V</code>). LOGS → USB then also copies its full
-log, <code>power-controller.txt</code> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>)</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="companion-app-mac--ipad--iphone"><a class="header" href="#companion-app-mac--ipad--iphone">Companion App (Mac / iPad / iPhone)</a></h1>
@@ -8214,6 +8213,34 @@ the closed phone behaves like any other iPhone. Opened, the inner display
 has room for the whole device, so it starts zoomed out and offers ⓘ like an
 iPad. Each display remembers its own zoom setting: zooming out on the inner
 display does not shrink the device on the outer one.</p>
+<h2 id="using-a-mouse-mac"><a class="header" href="#using-a-mouse-mac">Using a mouse (Mac)</a></h2>
+<p>A mouse presses one button at a time. For combinations where you hold one
+button and press another, the first button stays down by itself:</p>
+<ul>
+<li><strong>SHIFT</strong>: click it. It stays down for the next button or encoder.</li>
+<li><strong>Any other button</strong> (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>):
+click and hold it for about half a second. It stays down and looks pressed.
+Then click the second button, and the held one is released.</li>
+</ul>
+<p>Click a button that is held down to let it go again. For more than one track,
+repeat both steps for each track.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>To do this</th><th>Click and hold</th><th>Then click</th></tr>
+</thead>
+<tbody>
+<tr><td>Arm a track for multitrack recording</td><td>Track Button</td><td>Record</td></tr>
+<tr><td>Cut, copy or paste the loop region on all tracks</td><td>LOOP</td><td>Cut / Copy / Paste</td></tr>
+<tr><td>Set the loop to the markers around the playhead</td><td>LOOP IN</td><td>LOOP OUT</td></tr>
+<tr><td>Solo a track on the Audio Overview or Mixer</td><td>AUDIO</td><td>Track Button</td></tr>
+<tr><td>Solo a track on the Track FX pages</td><td>SHIFT (click), then FX</td><td>Track Button</td></tr>
+<tr><td>Select a track for audio and MIDI</td><td>AUDIO, then MIDI</td><td>Track Button</td></tr>
+</tbody>
+</table>
+</div>
+<p>On iPad and iPhone hold the first button with one finger and press the second
+with another, as on the hardware.</p>
 <h2 id="plugins-auv3"><a class="header" href="#plugins-auv3">Plugins (AUv3)</a></h2>
 <p>Since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.3">v1.2.3</a>
 the app hosts Audio Unit v3 plugins as <strong>outboard gear</strong>: a plugin is a box
@@ -8269,6 +8296,108 @@ USB interface on iPad and Mac: <code>TRK IN</code>, <code>INSERTS</code>, <code>
 <code>MAIN OUT</code> and <code>ALT METRON</code> now reach beyond channels 1/2, exactly as on
 the hardware. Before, the app used two inputs and two outputs whatever the
 interface offered.</p>
+<h2 id="recording-other-apps"><a class="header" href="#recording-other-apps">Recording other apps</a></h2>
+<p>Since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>
+Track8 records other music apps on the same iPad or iPhone, like gear plugged
+into its inputs. The app comes with a small plugin for this, <strong>Track8 Send</strong>:
+put it on a channel in a host such as AUM, and that channel arrives in Track8.</p>
+<ol>
+<li>Add <strong>Track8 Send</strong> (by Thingstone, a <em>music effect</em>) in an effect slot of the
+host. The channel sounds as before.</li>
+<li>Open the Track8 app, then go back to the host. Send says “Track8 is
+receiving”. From then on Track8 stays awake in the background.</li>
+<li>In Track8 pick the channels as a track’s input: <a href="#utility">Utility → AUDIO</a>,
+<code>TRK IN</code> in <code>MULTI</code> mode or <code>CH 1/2</code> in <code>SINGLE</code> mode.</li>
+<li>Arm and record as usual.</li>
+</ol>
+<p><strong>Channels.</strong> Track8 has 16 inputs for other apps, <code>APP 1</code> to <code>APP 16</code>, next to
+the inputs of your microphone or audio interface, so you can record both at
+once. In Send, choose <code>Stereo</code> or <code>Mono</code> and tap the channels. A new Send takes
+the first free pair, and channels another Send uses are greyed out. To record
+several sources on one track, send them to a mix bus in the host and put Send
+there. The host’s session remembers the choice.</p>
+<p><code>TRK IN</code> lists the app channels after the device’s own, as soon as a Send is
+connected or a track uses one. A channel in brackets, <code>(APP 3)</code>, has no Send
+right now: it is silent, and your setting stays. They work as <code>INSERTS</code> returns
+and <code>EXTERNAL</code> channels too.</p>
+<ul>
+<li>You hear the host directly. Turn <code>AUDIO MON</code> off in Track8, or you hear the
+channel twice.</li>
+<li>If Send or Return says “Open the Track8 app”, Track8 went to sleep before it was
+connected. Open it once and go back.</li>
+<li>Track8 records at 48 kHz. Hosts at another rate work too, such as GarageBand,
+which always runs at 44.1 kHz: Send and Return convert. If you can choose the
+rate in the host, choose 48 kHz.</li>
+<li>To record MIDI from another app, send it to the MIDI device <code>Track8</code>
+that the app offers.</li>
+</ul>
+<p><strong>Line up your takes with <code>REC OFFSET</code>.</strong> Audio from another app arrives slightly
+late, like audio from outboard gear, and you correct it the same way: with the
+track’s <a href="#audio-overview-1">REC OFFSET</a>.</p>
+<ol>
+<li>In Send, open <code>Connection details</code> and read <code>Delay</code>, for example 13.5 ms.</li>
+<li>On the Audio Overview hold SHIFT and push Encoder 4 for <code>REC OFFSET</code>, then turn the
+track’s encoder left to the nearest value, here <code>-14ms</code>.</li>
+<li>Record a short take with a clear beat and compare it with the grid or another
+track. Adjust by ear if needed.</li>
+</ol>
+<p><code>REC OFFSET</code> goes up to -50 ms and applies to takes you record from then on, not to
+existing ones. Check it again after changing the buffer size in the host or in
+Track8. To record an effect that Track8 feeds through <strong>Track8 Return</strong> (below), add
+the <code>Delay</code> of the Return to that of the Send.</p>
+<p><strong>Start and stop with the host.</strong> In Track8 set <a href="#utility">Utility → MIDI</a>
+<code>SYNC MODE</code> to <code>CLOCK</code> and <code>SYNC ROLE</code> to <code>SLAVE</code>, with <code>RECV TRANSPORT</code> and
+<code>RECV CLOCK</code> on. In the host, send MIDI clock to the device <code>Track8</code>. Track8
+then starts and stops with the host while it stays in the background. This
+needs a connected Send or Return: without one, Track8 sleeps in the background
+while stopped and misses the start.</p>
+<h2 id="playing-into-other-apps"><a class="header" href="#playing-into-other-apps">Playing into other apps</a></h2>
+<p>Since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>
+the way out works too, with a second plugin, <strong>Track8 Return</strong>: a channel in the
+host plays what Track8 sends to it. Use it for effects from other apps on your
+tracks, or to bring Track8’s mix into the host.</p>
+<ol>
+<li>In the host add <strong>Track8 Return</strong> (by Thingstone, a <em>generator</em>) as the source
+of a channel, and pick its channels, for example <code>APP 1/2</code>.</li>
+<li>Open the Track8 app, then go back to the host.</li>
+<li>In Track8 choose the same channels under <a href="#utility">Utility → AUDIO</a>, on
+<code>INSERTS</code>, <code>SENDS</code> or <code>MAIN OUT</code>. They are listed after the device’s outputs.
+Brackets, <code>(APP 3)</code>, mean that no Return is listening to that channel: with one
+Return on <code>APP 1/2</code>, all the others are in brackets. You can choose them anyway
+and add the Return later.</li>
+</ol>
+<p><strong>An effect from another app on your tracks:</strong></p>
+<ol>
+<li><code>SENDS</code> 1 → <code>APP 1/2</code>, and turn up send 1 of a track on the Track Sends screen.</li>
+<li>In the host: a channel with Track8 Return on <code>APP 1/2</code>, then the effect, fully
+wet, then <strong>Track8 Send</strong> on <code>APP 3/4</code>. Turn that channel down in the host if
+you listen to Track8, or you hear the effect twice.</li>
+<li>In Track8 <code>EXTERNAL</code> 1 → <code>APP 3/4</code>. The effect now has a volume on the External
+Inputs screen and is part of Track8’s mix.</li>
+</ol>
+<p><strong>An effect from another app on one track:</strong></p>
+<ol>
+<li><code>INSERTS</code>: the track’s send → <code>APP 5/6</code>. In the host: Track8 Return on <code>APP 5/6</code>,
+the effect, Track8 Send on <code>APP 7/8</code>, and that channel turned down.</li>
+<li><code>INSERTS</code>, <code>RETURN</code>: the same track → <code>APP 7/8</code>. Blend with <code>INS MIX</code> on the
+<a href="#effects--mastering">Track FX 2</a> page.</li>
+</ol>
+<p>The track then plays slightly behind the others, usually by a few hundredths of a
+second. <code>REC OFFSET</code> does not change this, it only moves recordings. For drums and other tight parts use a
+smaller buffer in the host, or a send. Keep <code>INS MIX</code> fully on the effect: mixing the
+late signal with the track itself sounds hollow. If the host is closed, the track is
+silent while the insert is on; <code>Track Button 6</code> on Track FX 2 switches it off.</p>
+<ul>
+<li>Inputs and outputs have the same numbers but are separate: <code>APP 1</code> out does not
+come back on <code>APP 1</code> in by itself. A Return that feeds a Send on the same send
+bus is a feedback loop, as with cables.</li>
+<li>The way out and back takes a few hundredths of a second. For a reverb or delay on
+a send that hardly matters. On an insert the track itself comes back late.</li>
+<li>With <code>MAIN OUT</code> on app channels Track8 is silent on the iPad’s own output: you
+hear it through the host.</li>
+<li>An offline export does not go through other apps. Record the effect to a track
+first, or use a realtime export.</li>
+</ul>
 <h2 id="latency"><a class="header" href="#latency">Latency</a></h2>
 <p>(since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.3">v1.2.3</a>)</p>
 <p>The BUFFER SIZE setting under <a href="#utility">Utility → AUDIO</a> sets the iOS
@@ -8320,7 +8449,9 @@ Retry button instead of the device.</p>
 with the screen — it keeps the landscape orientation you last used, and
 system sheets (file pickers, share sheet) open in whatever orientation the
 iPad is actually in. In Split View or Stage Manager the app lays out to the
-window it is given.</p>
+window it is given. A window too short for the whole picture shows only the
+device, without the ⤢, ⓘ and 🎨 buttons (since
+<a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>).</p>
 <h2 id="theme-editor"><a class="header" href="#theme-editor">Theme editor</a></h2>
 <p>(since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.2">v1.2.2</a>)</p>
 <p>The theme editor lets you build a color theme while watching the real UI
@@ -8417,13 +8548,6 @@ recording — the red border around the screen shows that a take is rolling.</li
 <li>Use <strong>REBUILD WAVEFORM</strong> under <strong>UTILITY → DEBUG</strong> to re-read the
 waveform overview from the tape (new in <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.1">v1.2.1</a>).</li>
 </ul>
-<h2 id="weak-charger-message"><a class="header" href="#weak-charger-message">WEAK CHARGER message</a></h2>
-<p>Units from the second production batch watch their supply. <strong>WEAK CHARGER</strong>
-appears once (never while recording or playing) when the voltage from the
-USB-C charger dropped too low under load, or when the last switch-off or a
-refused switch-on was caused by it (since <a href="https://github.com/ThingstoneGmbH/Track8/releases/tag/v1.2.4-SNAPSHOT">v1.2.4-SNAPSHOT</a>). Use a USB-C PD charger that
-delivers 9 V at 18 W or more, and a short, good cable. Phone chargers that only
-deliver 5 V cannot run the Track8.</p>
 <h2 id="reporting-a-problem"><a class="header" href="#reporting-a-problem">Reporting a problem</a></h2>
 <ul>
 <li>Your firmware version is shown under <strong>UTILITY → DEBUG</strong> (since v1.1.3)</li>
